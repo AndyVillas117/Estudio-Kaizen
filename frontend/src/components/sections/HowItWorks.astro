@@ -1,0 +1,45 @@
+---
+import { howItWorksCopy } from '../../data/content';
+import HowItWorksTimeline from './HowItWorksTimeline';
+---
+
+<section
+  aria-labelledby="how-it-works-heading"
+  class="relative overflow-hidden py-18 md:py-24 lg:py-28"
+>
+  <!-- Banda atmosférica cálida sin bordes duros -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 -z-20"
+    style="
+      background:
+        radial-gradient(50% 60% at 88% 18%, rgba(214, 166, 181, 0.28) 0%, rgba(234, 224, 210, 0) 70%),
+        radial-gradient(46% 52% at 10% 82%, rgba(191, 128, 151, 0.16) 0%, rgba(234, 224, 210, 0) 72%),
+        linear-gradient(180deg, rgba(234, 224, 210, 0.55) 0%, rgba(244, 235, 223, 0.85) 100%);
+    "
+  />
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[rgba(140,89,70,0.2)] to-transparent"
+  />
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[rgba(140,89,70,0.18)] to-transparent"
+  />
+
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <header class="mb-12 max-w-3xl md:mb-16">
+      <h2
+        id="how-it-works-heading"
+        class="font-display text-[clamp(1.85rem,1.4rem+1.5vw,2.65rem)] font-semibold leading-[1.14] tracking-[-0.02em] text-[var(--color-ink-strong)]"
+      >
+        {howItWorksCopy.title}
+      </h2>
+      <p class="mt-3.5 max-w-prose text-base leading-relaxed text-[var(--color-ink-muted)] sm:text-lg">
+        {howItWorksCopy.subtitle}
+      </p>
+    </header>
+
+    <HowItWorksTimeline client:visible />
+  </div>
+</section>

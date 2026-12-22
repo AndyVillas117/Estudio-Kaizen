@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import type { RouteSeoMeta } from '../data/content';
+import { navigationCopy } from '../data/navigation';
+import HuhuChatbot from '../components/chatbot/HuhuChatbot';
+import BaseHead from '../components/layout/BaseHead.astro';
+import Footer from '../components/layout/Footer.astro';
+import Navbar from '../components/layout/Navbar.astro';
+
+interface Props {
+  readonly seo: RouteSeoMeta;
+  readonly jsonLd?: Record<string, unknown> | readonly Record<string, unknown>[];
+  readonly preloadHeroImage?: boolean;
+}
+
+const { seo, jsonLd, preloadHeroImage = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <BaseHead seo={seo} jsonLd={jsonLd} preloadHeroImage={preloadHeroImage} />
+  </head>
+  <body class="flex min-h-dvh flex-col bg-[var(--color-surface)] text-[var(--color-ink)] antialiased">
+    <a
+      href="#contenido-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--color-ink-strong)] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[var(--color-ink-on-brand)]"
+    >
+      {navigationCopy.skipLink}
+    </a>
+
+    <div
+      class="relative isolate flex flex-1 flex-col overflow-x-clip"
+      style="
+        background:
+          radial-gradient(70% 34% at 10% 4%, rgba(217, 175, 160, 0.42) 0%, rgba(244, 235, 223, 0) 72%),
+          radial-gradient(60% 30% at 92% 8%, rgba(191, 135, 115, 0.24) 0%, rgba(244, 235, 223, 0) 70%),
+          radial-gradient(68% 36% at 86% 42%, rgba(191, 128, 151, 0.20) 0%, rgba(240, 226, 220, 0) 74%),
+          radial-gradient(64% 34% at 14% 68%, rgba(211, 170, 150, 0.28) 0%, rgba(240, 226, 220, 0) 72%),
+          linear-gradient(180deg, #F6EEE3 0%, #F4EBDF 24%, #EFE0D6 48%, #E7CEC1 72%, #D3AA96 89%, #A68677 96%, #79675D 100%);
+      "
+    >
+      <Navbar />
+
+      <main id="contenido-principal" class="flex-1">
+        <slot />
+      </main>
+    </div>
+
+    <Footer />
+
+    <HuhuChatbot client:idle />
+  </body>
+</html>

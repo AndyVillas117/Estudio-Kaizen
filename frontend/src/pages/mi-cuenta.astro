@@ -1,0 +1,20 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import AccountDashboard from '../components/account/AccountDashboard';
+import { accountCopy, siteConfig } from '../data/content';
+---
+
+<AppLayout seo={siteConfig.seoByRoute.miCuenta}>
+  <section class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 md:py-12 lg:px-8">
+    <header class="mb-8 max-w-3xl">
+      <h1 class="text-[clamp(1.75rem,1.4rem+1.4vw,2.5rem)] font-bold leading-[1.18] tracking-[-0.015em] text-[var(--color-ink-strong)]">
+        {accountCopy.title}
+      </h1>
+      <p class="mt-2.5 text-base leading-relaxed text-[var(--color-ink-muted)]">
+        {accountCopy.subtitle}
+      </p>
+    </header>
+
+    <AccountDashboard client:load />
+  </section>
+</AppLayout>

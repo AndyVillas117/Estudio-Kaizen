@@ -1,0 +1,95 @@
+---
+import { brandAssets, siteConfig } from '../../data/content';
+import WhatsAppConsultButton from '../ui/WhatsAppConsultButton';
+
+interface Props {
+  readonly title: string;
+  readonly subtitle: string;
+  readonly primaryCtaLabel: string;
+  readonly primaryCtaHref: string;
+  readonly secondaryCtaLabel: string;
+}
+
+const {
+  title,
+  subtitle,
+  primaryCtaLabel,
+  primaryCtaHref,
+  secondaryCtaLabel,
+} = Astro.props;
+---
+
+<section data-guest-cta-banner class="relative py-10 md:py-14">
+  <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div
+      class="relative overflow-hidden rounded-[24px] border border-[rgba(140,89,70,0.22)] bg-[var(--color-surface)] px-5 py-5 text-[var(--color-ink)] shadow-[0_14px_34px_-16px_rgba(44,30,26,0.24)] sm:px-7 sm:py-6"
+    >
+      <div class="relative z-10 flex flex-col items-start gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+        <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+          <!-- Medallón compacto con el retrato facial de Huhu -->
+          <div class="flex h-14 w-14 shrink-0 aspect-square items-center justify-center overflow-hidden rounded-full border border-[rgba(140,89,70,0.25)] bg-[#FDF9F4] sm:h-16 sm:w-16">
+            <img
+              src={brandAssets.huhuAvatar.src}
+              alt={brandAssets.huhuAvatar.alt}
+              width="64"
+              height="64"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+
+          <div class="max-w-xl">
+            <h2 class="font-display text-[clamp(1.2rem,1.05rem+0.55vw,1.5rem)] font-semibold leading-[1.22] tracking-[-0.01em] text-[var(--color-ink-strong)]">
+              {title}
+            </h2>
+            <p class="mt-1.5 max-w-prose text-sm leading-relaxed text-[var(--color-ink-muted)]">
+              {subtitle}
+            </p>
+          </div>
+        </div>
+
+        <div class="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center lg:shrink-0">
+          <a
+            href={primaryCtaHref}
+            class="cta-sheen relative inline-flex min-h-11 items-center justify-center overflow-hidden rounded-full bg-[var(--color-brand)] px-5 py-2.5 text-sm font-semibold text-[#FDF9F4] shadow-[0_8px_20px_-8px_rgba(140,89,70,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--color-brand-hover)] whitespace-nowrap"
+          >
+            {primaryCtaLabel}
+          </a>
+
+          <WhatsAppConsultButton
+            client:visible
+            serviceSlug="consulta-general"
+            serviceName="Consulta general académica"
+            message={siteConfig.defaultWhatsAppMessage}
+            label={secondaryCtaLabel}
+            variant="secondary"
+            size="md"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { getCurrentUser } from '../../lib/api';
+
+  const banners = document.querySelectorAll<HTMLElement>('[data-guest-cta-banner]');
+  if (banners.length > 0) {
+    const syncVisibility = (isAuthenticated: boolean) => {
+      banners.forEach((banner) => {
+        banner.hidden = isAuthenticated;
+      });
+    };
+
+    getCurrentUser()
+      .then((user) => syncVisibility(Boolean(user)))
+      .catch(() => syncVisibility(false));
+
+    window.addEventListener('kaizen:auth-changed', (event) => {
+      const custom = event as CustomEvent<{ user: unknown }>;
+      syncVisibility(Boolean(custom.detail?.user));
+    });
+  }
+</script>

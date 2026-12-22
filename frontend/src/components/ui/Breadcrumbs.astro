@@ -1,0 +1,70 @@
+---
+export interface BreadcrumbEntry {
+  readonly label: string;
+  readonly href?: string;
+}
+
+interface Props {
+  readonly items: readonly BreadcrumbEntry[];
+}
+
+const { items } = Astro.props;
+const siteOrigin = (Astro.site ?? new URL('http://localhost:4321')).origin;
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((entry, index) => {
+    const resolvedHref = entry.href
+      ? new URL(entry.href, siteOrigin).toString()
+      : new URL(Astro.url.pathname, siteOrigin).toString();
+    return {
+      '@type': 'ListItem',
+      position: index + 1,
+      name: entry.label,
+      item: resolvedHref,
+    };
+  }),
+};
+---
+
+<nav aria-label="Ruta de navegación" class="mb-6">
+  <ol class="flex flex-wrap items-center gap-1.5 text-sm text-[var(--color-ink-muted)]">
+    {
+      items.map((item, idx) => {
+        const isLast = idx === items.length - 1;
+        return (
+          <li class="inline-flex items-center gap-1.5">
+            {idx > 0 && (
+              <svg
+                class="h-3.5 w-3.5 shrink-0 text-[var(--color-brand)]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            )}
+            {isLast || !item.href ? (
+              <span aria-current="page" class="font-semibold text-[var(--color-ink)]">
+                {item.label}
+              </span>
+            ) : (
+              <a
+                href={item.href}
+                class="rounded-md py-1 underline-offset-4 transition-colors hover:text-[var(--color-brand-hover)] hover:underline"
+              >
+                {item.label}
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+</nav>

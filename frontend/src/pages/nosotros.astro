@@ -1,0 +1,190 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import OpenHuhuButton from '../components/ui/OpenHuhuButton';
+import CtaBanner from '../components/sections/CtaBanner.astro';
+import { aboutContent, brandAssets, siteConfig } from '../data/content';
+---
+
+<PublicLayout seo={siteConfig.seoByRoute.nosotros}>
+  <!-- Sección 1: Historia y Filosofía Kaizen -->
+  <section class="pt-8 pb-12 sm:pt-10 md:pb-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        items={[
+          { label: 'Inicio', href: '/' },
+          { label: aboutContent.breadcrumbLabel },
+        ]}
+      />
+
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <h1 class="text-[clamp(1.875rem,1.45rem+1.8vw,2.75rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--color-ink-strong)]">
+            {aboutContent.story.title}
+          </h1>
+          <p class="mt-4 max-w-prose text-base font-medium leading-relaxed text-[var(--color-ink)] sm:text-lg">
+            {aboutContent.story.subtitle}
+          </p>
+
+          <div class="mt-6 space-y-4 max-w-prose text-base leading-relaxed text-[var(--color-ink-muted)]">
+            {aboutContent.story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-[28px] border-[1.5px] border-[var(--color-brand)]/45 bg-[var(--color-surface-elevated)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+            <div class="flex items-center gap-4">
+              <div class="flex h-16 w-16 shrink-0 aspect-square items-center justify-center overflow-hidden rounded-full bg-[#ECEAE4] ring-1 ring-[rgba(140,89,70,0.22)]">
+                <img
+                  src={brandAssets.logo.src}
+                  alt={brandAssets.logo.alt}
+                  width="64"
+                  height="64"
+                  loading="eager"
+                  decoding="async"
+                  class="h-full w-full scale-[1.12] rounded-full object-cover mix-blend-multiply"
+                />
+              </div>
+              <div>
+                <p class="font-display text-xl font-semibold text-[var(--color-ink-strong)]">
+                  {siteConfig.name}
+                </p>
+                <p class="text-sm font-medium text-[var(--color-ink-muted)]">
+                  {siteConfig.instagramHandle}
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-3">
+              <figure class="overflow-hidden rounded-2xl border border-[rgba(140,89,70,0.2)] bg-[#ECEAE4]">
+                <img
+                  src={brandAssets.founders.sam.src}
+                  alt="Andy, cofundador de Estudio Kaizen"
+                  width={brandAssets.founders.sam.width}
+                  height={brandAssets.founders.sam.height}
+                  loading="eager"
+                  decoding="async"
+                  class="aspect-[4/5] w-full object-cover object-top"
+                />
+                <figcaption class="bg-[var(--color-surface-elevated)] py-2 text-center font-display text-sm font-semibold text-[var(--color-ink-strong)]">
+                  Andy
+                </figcaption>
+              </figure>
+              <figure class="overflow-hidden rounded-2xl border border-[rgba(140,89,70,0.2)] bg-[#ECEAE4]">
+                <img
+                  src={brandAssets.founders.delia.src}
+                  alt="Deli, cofundadora de Estudio Kaizen"
+                  width={brandAssets.founders.delia.width}
+                  height={brandAssets.founders.delia.height}
+                  loading="eager"
+                  decoding="async"
+                  class="aspect-[4/5] w-full object-cover object-top"
+                />
+                <figcaption class="bg-[var(--color-surface-elevated)] py-2 text-center font-display text-sm font-semibold text-[var(--color-ink-strong)]">
+                  Deli
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="mt-5">
+              <a
+                href={siteConfig.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--color-brand)] px-5 py-2.5 text-sm font-semibold text-[var(--color-ink-on-brand)] transition-colors hover:bg-[var(--color-brand-hover)]"
+              >
+                <span>Conoce más</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 2: Enfoque Humano y Presentación de Huhu -->
+  <section class="py-14 md:py-20">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="text-[clamp(1.5rem,1.25rem+1.1vw,2.125rem)] font-semibold leading-[1.2] tracking-[-0.01em] text-[var(--color-ink-strong)]">
+          {aboutContent.craftAndHuhu.title}
+        </h2>
+      </div>
+
+      <div class="mt-8">
+        <article class="max-w-3xl rounded-[24px] border-[1.5px] border-[var(--color-brand)]/40 bg-[var(--color-surface-elevated)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+          <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+            <div class="flex h-28 w-28 shrink-0 aspect-square items-center justify-center overflow-hidden rounded-full border border-[rgba(140,89,70,0.25)] bg-[#FDF9F4]">
+              <img
+                src={brandAssets.huhuAvatar.src}
+                alt={brandAssets.huhuAvatar.alt}
+                width="112"
+                height="112"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full rounded-full object-cover"
+              />
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-[var(--color-ink-strong)] sm:text-2xl">
+                {aboutContent.craftAndHuhu.huhuBlock.title}
+              </h3>
+              <p class="mt-2.5 text-base leading-relaxed text-[var(--color-ink)]">
+                {aboutContent.craftAndHuhu.huhuBlock.body}
+              </p>
+              <div class="mt-4">
+                <OpenHuhuButton
+                  client:visible
+                  label={aboutContent.craftAndHuhu.huhuBlock.ctaLabel}
+                  variant="primary"
+                />
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 3: Áreas Académicas Atendidas -->
+  <section class="py-14 md:py-20">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="text-[clamp(1.5rem,1.25rem+1.1vw,2.125rem)] font-semibold leading-[1.2] tracking-[-0.01em] text-[var(--color-ink-strong)]">
+          {aboutContent.academicAreas.title}
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-[var(--color-ink-muted)]">
+          {aboutContent.academicAreas.subtitle}
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2">
+        {
+          aboutContent.academicAreas.items.map((area, index) => (
+            <article class="rounded-[20px] border-[1.5px] border-[var(--color-brand)]/35 bg-[var(--color-surface-elevated)] p-6 shadow-[var(--shadow-card)]">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-sand)] text-xs font-bold text-[var(--color-ink)]">
+                0{index + 1}
+              </span>
+              <h3 class="mt-3.5 text-lg font-semibold text-[var(--color-ink-strong)]">
+                {area.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink)] sm:text-base">
+                {area.description}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title={aboutContent.ctaBanner.title}
+    subtitle={aboutContent.ctaBanner.subtitle}
+    primaryCtaLabel={aboutContent.ctaBanner.primaryCtaLabel}
+    primaryCtaHref={aboutContent.ctaBanner.primaryCtaHref}
+    secondaryCtaLabel={aboutContent.ctaBanner.secondaryCtaLabel}
+  />
+</PublicLayout>

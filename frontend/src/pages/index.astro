@@ -1,0 +1,35 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import ServicesOverview from '../components/sections/ServicesOverview.astro';
+import KaizenDifferentiator from '../components/sections/KaizenDifferentiator.astro';
+import CtaBanner from '../components/sections/CtaBanner.astro';
+import { brandAssets, homeCtaBannerCopy, siteConfig } from '../data/content';
+
+const siteOrigin = (Astro.site ?? new URL('http://localhost:4321')).origin;
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: siteConfig.name,
+  url: siteOrigin,
+  logo: new URL(brandAssets.logo.src, siteOrigin).toString(),
+  image: new URL(brandAssets.ogDefault.src, siteOrigin).toString(),
+  description: siteConfig.valueProposition,
+  sameAs: [siteConfig.instagramUrl],
+  areaServed: 'Estudiantes universitarios',
+};
+---
+
+<PublicLayout seo={siteConfig.seoByRoute.home} jsonLd={organizationJsonLd} preloadHeroImage>
+  <HeroSection />
+  <ServicesOverview />
+  <KaizenDifferentiator />
+  <CtaBanner
+    title={homeCtaBannerCopy.title}
+    subtitle={homeCtaBannerCopy.subtitle}
+    primaryCtaLabel={homeCtaBannerCopy.primaryCtaLabel}
+    primaryCtaHref={homeCtaBannerCopy.primaryCtaHref}
+    secondaryCtaLabel={homeCtaBannerCopy.secondaryCtaLabel}
+  />
+</PublicLayout>

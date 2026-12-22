@@ -1,0 +1,18 @@
+---
+import AuthLayout from '../layouts/AuthLayout.astro';
+import LoginForm from '../components/forms/LoginForm';
+import { authCopy, siteConfig } from '../data/content';
+---
+
+<AuthLayout seo={siteConfig.seoByRoute.login}>
+  <header class="mb-6">
+    <h1 class="text-[clamp(1.625rem,1.35rem+1.1vw,2.125rem)] font-bold leading-[1.2] tracking-[-0.015em] text-[var(--color-ink-strong)]">
+      {authCopy.login.title}
+    </h1>
+    <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)] sm:text-base">
+      {authCopy.login.subtitle}
+    </p>
+  </header>
+
+  <LoginForm client:load />
+</AuthLayout>

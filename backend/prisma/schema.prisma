@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String                @id @default(uuid())
+  name          String
+  email         String                @unique
+  passwordHash  String?               @map("password_hash")
+  googleId      String?               @unique @map("google_id")
+  phone         String                @default("")
+  career        String                @default("")
+  avatarUrl     String                @default("") @map("avatar_url")
+  role          String                @default("student")
+  status        String                @default("pending")
+  createdAt     DateTime              @default(now()) @map("created_at")
+  updatedAt     DateTime              @updatedAt @map("updated_at")
+  consultations ServiceConsultation[]
+
+  @@index([email])
+  @@index([status, createdAt])
+  @@index([role])
+  @@map("users")
+}
+
+model ServiceConsultation {
+  id            String   @id @default(uuid())
+  userId        String   @map("user_id")
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  serviceSlug   String   @map("service_slug")
+  serviceName   String   @map("service_name")
+  careerContext String   @default("") @map("career_context")
+  urgency       String   @default("normal")
+  notes         String   @default("")
+  source        String   @default("catalog")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@index([userId, createdAt])
+  @@map("service_consultations")
+}

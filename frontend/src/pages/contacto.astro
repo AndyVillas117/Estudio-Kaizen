@@ -1,0 +1,164 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import WhatsAppConsultButton from '../components/ui/WhatsAppConsultButton';
+import { InstagramIcon } from '../components/ui/BrandIcons';
+import FaqAccordion from '../components/sections/FaqAccordion';
+import CtaBanner from '../components/sections/CtaBanner.astro';
+import {
+  contactContent,
+  faqItems,
+  homeCtaBannerCopy,
+  siteConfig,
+} from '../data/content';
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<PublicLayout seo={siteConfig.seoByRoute.contacto} jsonLd={faqJsonLd}>
+  <!-- Sección 1: Cabecera y Tarjetas de Contacto Directo -->
+  <section class="pt-8 pb-12 sm:pt-10 md:pb-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        items={[
+          { label: 'Inicio', href: '/' },
+          { label: contactContent.breadcrumbLabel },
+        ]}
+      />
+
+      <header class="max-w-3xl">
+        <h1 class="text-[clamp(1.875rem,1.45rem+1.8vw,2.75rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--color-ink-strong)]">
+          {contactContent.title}
+        </h1>
+        <p class="mt-4 max-w-prose text-base leading-relaxed text-[var(--color-ink)] sm:text-lg">
+          {contactContent.subtitle}
+        </p>
+      </header>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        <!-- Tarjeta 1: WhatsApp Oficial (sin número visible por seguridad) -->
+        <article class="flex flex-col justify-between rounded-[24px] border border-[rgba(140,89,70,0.22)] bg-[var(--color-surface-elevated)] p-6 shadow-[var(--shadow-card)]">
+          <div>
+            <h2 class="text-xl font-semibold text-[var(--color-ink-strong)]">
+              {contactContent.cards.whatsapp.title}
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-ink)] sm:text-base">
+              {contactContent.cards.whatsapp.description}
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <WhatsAppConsultButton
+              client:load
+              serviceSlug="contacto-directo"
+              serviceName="Consulta directa por WhatsApp"
+              message={siteConfig.defaultWhatsAppMessage}
+              label={contactContent.cards.whatsapp.ctaLabel}
+              variant="whatsapp"
+              fullWidth
+            />
+          </div>
+        </article>
+
+        <!-- Tarjeta 2: Instagram Oficial -->
+        <article class="flex flex-col justify-between rounded-[24px] border border-[rgba(140,89,70,0.22)] bg-[var(--color-surface-elevated)] p-6 shadow-[var(--shadow-card)]">
+          <div>
+            <h2 class="text-xl font-semibold text-[var(--color-ink-strong)]">
+              {contactContent.cards.instagram.title}
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-ink)] sm:text-base">
+              {contactContent.cards.instagram.description}
+            </p>
+            <p class="mt-4 text-sm font-semibold text-[var(--color-brand)]">
+              {contactContent.cards.instagram.visibleMeta}
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <a
+              href={contactContent.cards.instagram.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-[var(--color-brand)] bg-[var(--color-surface)] px-5 py-2.5 text-center text-[0.9375rem] font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-surface-subtle)]"
+            >
+              <span>{contactContent.cards.instagram.ctaLabel}</span>
+              <InstagramIcon className="h-4.5 w-4.5 shrink-0 text-[var(--color-brand)]" />
+            </a>
+          </div>
+        </article>
+
+        <!-- Tarjeta 3: Correo electrónico oficial -->
+        <article class="flex flex-col justify-between rounded-[24px] border border-[rgba(140,89,70,0.22)] bg-[var(--color-surface-elevated)] p-6 shadow-[var(--shadow-card)]">
+          <div>
+            <h2 class="text-xl font-semibold text-[var(--color-ink-strong)]">
+              {contactContent.cards.email.title}
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-ink)] sm:text-base">
+              {contactContent.cards.email.description}
+            </p>
+            <p class="mt-4 text-sm font-semibold text-[var(--color-brand)] break-all">
+              {contactContent.cards.email.visibleMeta}
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <a
+              href={contactContent.cards.email.href}
+              class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--color-brand)] px-5 py-2.5 text-center text-[0.9375rem] font-semibold text-[var(--color-ink-on-brand)] transition-colors hover:bg-[var(--color-brand-hover)]"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                class="h-4.5 w-4.5 shrink-0"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>{contactContent.cards.email.ctaLabel}</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 2: Preguntas Frecuentes -->
+  <section id="preguntas-frecuentes" class="py-14 md:py-20">
+    <div class="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="text-[clamp(1.5rem,1.25rem+1.1vw,2.125rem)] font-semibold leading-[1.2] tracking-[-0.01em] text-[var(--color-ink-strong)]">
+          {contactContent.faqSection.title}
+        </h2>
+      </div>
+
+      <div class="mt-8">
+        <FaqAccordion client:visible items={faqItems} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 3: Tarjeta compacta de crear cuenta (misma que inicio) -->
+  <CtaBanner
+    title={homeCtaBannerCopy.title}
+    subtitle={homeCtaBannerCopy.subtitle}
+    primaryCtaLabel={homeCtaBannerCopy.primaryCtaLabel}
+    primaryCtaHref={homeCtaBannerCopy.primaryCtaHref}
+    secondaryCtaLabel={homeCtaBannerCopy.secondaryCtaLabel}
+  />
+</PublicLayout>

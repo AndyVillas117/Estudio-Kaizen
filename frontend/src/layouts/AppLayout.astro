@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import { accountCopy, brandAssets, siteConfig, type RouteSeoMeta } from '../data/content';
+import { navigationCopy } from '../data/navigation';
+import HuhuChatbot from '../components/chatbot/HuhuChatbot';
+import BaseHead from '../components/layout/BaseHead.astro';
+
+interface Props {
+  readonly seo: RouteSeoMeta;
+}
+
+const { seo } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <BaseHead seo={{ ...seo, noindex: true }} />
+  </head>
+  <body class="flex min-h-dvh flex-col bg-[var(--color-surface)] text-[var(--color-ink)] antialiased">
+    <a
+      href="#contenido-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--color-ink-strong)] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[var(--color-ink-on-brand)]"
+    >
+      {navigationCopy.skipLink}
+    </a>
+
+    <!-- Topbar privada del estudiante -->
+    <header class="sticky top-0 z-40 border-b border-[var(--color-brand)]/25 bg-[var(--color-surface-elevated)]/95 backdrop-blur-md">
+      <div class="mx-auto flex h-[68px] w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <a href="/" class="inline-flex min-h-11 items-center gap-2 rounded-xl pr-1">
+            <span class="flex h-9 w-9 shrink-0 aspect-square items-center justify-center overflow-hidden rounded-lg">
+              <img
+                src={brandAssets.logo.src}
+                alt=""
+                width="36"
+                height="36"
+                loading="eager"
+                decoding="async"
+                class="h-9 w-9 object-contain mix-blend-multiply"
+              />
+            </span>
+            <span class="font-display text-lg font-semibold text-[var(--color-ink-strong)]">
+              {navigationCopy.brandName}
+            </span>
+          </a>
+          <span aria-hidden="true" class="text-[var(--color-brand)]">/</span>
+          <span class="truncate text-sm font-semibold text-[var(--color-ink-muted)]">
+            {accountCopy.topbarSectionLabel}
+          </span>
+        </div>
+
+        <nav aria-label="Navegación de cuenta" class="flex items-center gap-2">
+          <a
+            href={accountCopy.exploreServicesHref}
+            class="inline-flex min-h-11 items-center rounded-xl border-[1.5px] border-[var(--color-brand)] bg-[var(--color-surface)] px-3.5 py-2 text-sm font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-surface-subtle)]"
+          >
+            {accountCopy.exploreServicesLabel}
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido-principal" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-[var(--color-brand)]/20 bg-[var(--color-surface-subtle)] py-6 text-center text-xs text-[var(--color-ink-muted)]">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <p>{siteConfig.footer.legalNote}</p>
+      </div>
+    </footer>
+
+    <HuhuChatbot client:idle />
+  </body>
+</html>

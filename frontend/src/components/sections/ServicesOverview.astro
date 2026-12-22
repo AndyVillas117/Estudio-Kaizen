@@ -1,0 +1,25 @@
+---
+import { servicesOverviewCopy } from '../../data/content';
+import ServicesBento from './ServicesBento';
+---
+
+<section
+  aria-labelledby="services-overview-heading"
+  class="relative py-18 md:py-24 lg:py-28"
+>
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <header class="mb-10 max-w-3xl md:mb-14">
+      <h2
+        id="services-overview-heading"
+        class="font-display text-[clamp(1.85rem,1.4rem+1.5vw,2.65rem)] font-semibold leading-[1.14] tracking-[-0.02em] text-[var(--color-ink-strong)]"
+      >
+        {servicesOverviewCopy.title}
+      </h2>
+      <p class="mt-3.5 max-w-prose text-base leading-relaxed text-[var(--color-ink-muted)] sm:text-lg">
+        {servicesOverviewCopy.subtitle}
+      </p>
+    </header>
+
+    <ServicesBento client:visible />
+  </div>
+</section>

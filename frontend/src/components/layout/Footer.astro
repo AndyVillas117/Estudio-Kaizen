@@ -1,0 +1,119 @@
+---
+import { brandAssets, siteConfig } from '../../data/content';
+import {
+  footerPublicNavigation,
+  navigationCopy,
+  studentNavigation,
+} from '../../data/navigation';
+---
+
+<footer
+  class="relative overflow-hidden text-[#FDF9F4]"
+  style="background-color: #79675D;"
+>
+  <div class="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+      <!-- Marca y propuesta -->
+      <div class="lg:col-span-5">
+        <a href="/" class="group inline-flex items-center gap-3 rounded-full pr-2">
+          <span class="flex h-11 w-11 shrink-0 aspect-square items-center justify-center overflow-hidden rounded-full bg-[#ECEAE4] ring-1 ring-[rgba(253,249,244,0.35)]">
+            <img
+              src={brandAssets.logo.src}
+              alt=""
+              width="44"
+              height="44"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full scale-[1.12] rounded-full object-cover mix-blend-multiply transition-transform duration-200 group-hover:scale-[1.18]"
+            />
+          </span>
+          <span class="font-display text-xl font-semibold tracking-tight text-[#FDF9F4]">
+            {navigationCopy.brandName}
+          </span>
+        </a>
+        <p class="mt-4 max-w-md text-[0.9375rem] leading-relaxed text-[#F2E6D8]">
+          {siteConfig.footer.description}
+        </p>
+      </div>
+
+      <!-- Columna Navegación -->
+      <div class="lg:col-span-2">
+        <p class="font-display text-base font-semibold text-[#FDF9F4]">
+          {siteConfig.footer.navColumnTitle}
+        </p>
+        <ul class="mt-3 space-y-1">
+          {
+            footerPublicNavigation.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="inline-flex min-h-10 items-center text-sm font-medium text-[#F2E6D8] transition-colors hover:text-[#FDF9F4] hover:underline underline-offset-4"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Columna Estudiantes -->
+      <div class="lg:col-span-2">
+        <p class="font-display text-base font-semibold text-[#FDF9F4]">
+          {siteConfig.footer.studentsColumnTitle}
+        </p>
+        <ul class="mt-3 space-y-1">
+          {
+            studentNavigation.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="inline-flex min-h-10 items-center text-sm font-medium text-[#F2E6D8] transition-colors hover:text-[#FDF9F4] hover:underline underline-offset-4"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Columna Contacto directo (sin WhatsApp público para mayor seguridad) -->
+      <div class="lg:col-span-3">
+        <p class="font-display text-base font-semibold text-[#FDF9F4]">
+          {siteConfig.footer.contactColumnTitle}
+        </p>
+        <ul class="mt-3 space-y-2">
+          <li>
+            <a
+              href={siteConfig.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[#FDF9F4] transition-colors hover:text-[#F2E6D8]"
+            >
+              <span>{siteConfig.footer.instagramLabel}</span>
+              <span
+                aria-hidden="true"
+                class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              >
+                ↗
+              </span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={siteConfig.emailHref}
+              class="group inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[#FDF9F4] transition-colors hover:text-[#F2E6D8] break-all"
+            >
+              <span>{siteConfig.footer.emailLabel}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-[rgba(253,249,244,0.2)] pt-6 text-xs text-[#F2E6D8] sm:text-sm">
+      <p>{siteConfig.footer.legalNote}</p>
+    </div>
+  </div>
+</footer>
